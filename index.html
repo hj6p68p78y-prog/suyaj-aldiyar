@@ -345,7 +345,7 @@ function showCard() {
   status.textContent = "";
 }
      
-function submitCard() {
+async function submitCard() {
   const phrase = document.getElementById("phrase").value;
   const name = document.getElementById("name").value.trim();
 
@@ -367,6 +367,7 @@ function submitCard() {
 document.getElementById("status").textContent = error
   ? "تعذر الإرسال، حاولي مرة أخرى"
   : "تم إرسال مشاركتك بنجاح";
+}
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
