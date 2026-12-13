@@ -220,15 +220,47 @@ footer{
       معاينة البطاقة
     </button>
 
-    <div id="giftCard" style="display:none;">
-      <div class="gift-card">
-        <small>سُيّاج الديار</small>
-        <h3>من قلوب الوطن إلى حُمَاته</h3>
-        <p id="cardPhrase"></p>
-        <div id="cardName"></div>
-        <span>دام عزّ الوطن</span>
-      </div>
+    <div class="gift-card" style="
+  background: linear-gradient(145deg, #123d32, #0b2b24);
+  border: 2px solid #c5a45e;
+  outline: 1px solid #c5a45e;
+  outline-offset: -8px;
+  border-radius: 12px;
+  padding: 42px 24px;
+  text-align: center;
+  color: #f5ecd9;
+  direction: rtl;
+">
+  <small style="color:#d8bd7d; letter-spacing:2px;">
+    سُيّاج الديار
+  </small>
 
+  <h3 style="color:#e5cc91; margin:25px 0;">
+    من قلوب الوطن إلى حُمَاته
+  </h3>
+
+  <div style="width:55px; height:1px; background:#c5a45e; margin:20px auto;"></div>
+
+  <p id="cardPhrase" style="
+    font-size:19px;
+    line-height:2;
+    margin:25px 0;
+    color:#fffaf0;
+  "></p>
+
+  <div style="
+    color:#e5cc91;
+    font-size:16px;
+    margin-top:20px;
+  " id="cardName"></div>
+
+  <small style="
+    display:block;
+    color:#d8bd7d;
+    margin-top:30px;
+  ">دام عزّ الوطن</small>
+</div>
+    
       <button type="button" onclick="submitCard()">
         إرسال المشاركة
       </button>
