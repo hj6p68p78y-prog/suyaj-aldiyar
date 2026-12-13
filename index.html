@@ -365,7 +365,7 @@ async function submitCard() {
   }]);
 
 document.getElementById("status").textContent = error
-  ? "تعذر الإرسال، حاولي مرة أخرى"
+  ? error.message
   : "تم إرسال مشاركتك بنجاح";
 }
 </script>
