@@ -121,6 +121,28 @@ footer{
   .hero{min-height:520px;padding:65px 7%}
   section{padding:60px 7%}
 }
+  .submissions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.submission-card {
+  background: #fff;
+  border: 1px solid #e5dfd2;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.submission-card h3 {
+  margin: 0 0 10px;
+}
+
+.submission-card p {
+  line-height: 1.8;
+}
 </style>
 </head>
 <body>
@@ -275,7 +297,10 @@ footer{
     <p>من أرضٍ تنبض بالوفاء<br>إلى رجالٍ يستحقون الدعاء.</p>
   </div>
 </main>
-
+<section class="community" id="community">
+  <h2>مشاركاتكم تصنع أثرًا</h2>
+  <div id="submissionsGrid" class="submissions-grid"></div>
+</section>
 <footer>
   سُيّاج الديار · مبادرة وطنية
 </footer>
@@ -353,8 +378,37 @@ async function submitCard() {
     document.getElementById("status").textContent =
       "يرجى إكمال البيانات أولًا.";
     return;
+ async function loadSubmissions() {
+  const { data, error } = await supabaseClient
+    .from("مشاركات")
+    .select("Name, Phrase, Type");
+
+  if (error) {
+    console.error("خطأ تحميل المشاركات:", error);
+    return;
   }
 
+  const grid = document.getElementById("submissionsGrid");
+  grid.innerHTML = "";
+
+  data.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "submission-card";
+
+    const name = document.createElement("h3");
+    name.textContent = item.Name;
+
+    const type = document.createElement("p");
+    type.textContent = item.Type;
+
+    const phrase = document.createElement("p");
+    phrase.textContent = item.Phrase;
+
+    card.append(name, type, phrase);
+    grid.appendChild(card);
+  });
+}
+  loadSubmissions();
   const { data, error } = await supabaseClient
   .from("مشاركات")
   .insert([{
@@ -367,6 +421,7 @@ async function submitCard() {
 document.getElementById("status").textContent = error
   ? error.message
   : "تم إرسال مشاركتك بنجاح";
+    await loadsubmissions();
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
