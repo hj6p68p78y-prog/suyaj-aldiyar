@@ -183,31 +183,59 @@ footer{
     </div>
   </section>
 
-  <section class="participate" id="participate">
-    <div class="section-title">
-      <small>كن جزءًا من الأثر</small>
-      <h2>رسالتك تصل بالمحبة</h2>
-      <p>لكل كلمة صادقة مكان في هذه المبادرة</p>
+ <section class="participate" id="participate">
+
+  <div class="section-title">
+    <small>كن جزءًا من الأثر</small>
+    <h2>رسالتك تصل بالمحبة</h2>
+    <p>اختر كلماتك وأهدها إلى حُمَاة الوطن</p>
+  </div>
+
+  <div class="participation-form">
+
+    <label for="type">نوع المشاركة</label>
+    <select id="type" onchange="loadPhrases()" required>
+      <option value="">اختر نوع المشاركة</option>
+      <option value="رسالة وفاء">رسالة وفاء</option>
+      <option value="دعوة صادقة">دعوة صادقة</option>
+      <option value="عبارة فخر">عبارة فخر واعتزاز</option>
+    </select>
+
+    <label for="phrase">اختر عبارتك</label>
+    <select id="phrase" disabled required onchange="showCard()">
+      <option value="">اختر نوع المشاركة أولًا</option>
+    </select>
+
+    <label for="name">اسم المشارك *</label>
+    <input
+      id="name"
+      type="text"
+      placeholder="اكتب اسمك"
+      required
+      maxlength="40"
+      oninput="document.getElementById('giftCard').style.display='none'"
+    >
+
+    <button type="button" onclick="showCard()">
+      معاينة البطاقة
+    </button>
+
+    <div id="giftCard" style="display:none;">
+      <div class="gift-card">
+        <small>سُيّاج الديار</small>
+        <h3>من قلوب الوطن إلى حُمَاته</h3>
+        <p id="cardPhrase"></p>
+        <div id="cardName"></div>
+        <span>دام عزّ الوطن</span>
+      </div>
+
+      <button type="button" onclick="submitCard()">
+        إرسال المشاركة
+      </button>
     </div>
-    <div class="actions">
-      <div class="action">
-        <span>✦</span>
-        <b>رسالة وفاء</b>
-        <p>كلمات تقدير واعتزاز</p>
-      </div>
-      <div class="action">
-        <span>♡</span>
-        <b>دعوة صادقة</b>
-        <p>دعوات تحمل الخير والسلام</p>
-      </div>
-      <div class="action">
-        <span>✎</span>
-        <b>رسم وإبداع</b>
-        <p>عبّر عن مشاعرك بطريقتك</p>
-      </div>
-    </div>
-    <p class="note">سيُتاح إرسال المشاركات بعد تجهيز نموذج المشاركة واعتماد آلية مراجعتها.</p>
-  </section>
+
+    <p id="status" role="status"></p>
+</section>
 
   <div class="closing">
     <h2>حفظ الله حُمَاة الديار</h2>
@@ -220,5 +248,84 @@ footer{
   سُيّاج الديار · مبادرة وطنية
 </footer>
 
+   <script>
+const phraseGroups = {
+  "رسالة وفاء": [
+    "إلى حُمَاة الوطن.. لكم في قلوبنا دعاء لا ينقطع ووفاء لا يتغير.",
+    "أنتم السور الذي نطمئن خلفه بعد الله.",
+    "مهما كتبنا لن نوفيكم حقكم من الشكر والاعتزاز.",
+    "لكم منا محبة وطن بأكمله وفخر لا تصفه الكلمات.",
+    "في كل قلب سعودي حكاية امتنان لكم."
+  ],
+
+  "دعوة صادقة": [
+    "اللهم احفظ حُمَاة حدودنا بعينك التي لا تنام.",
+    "اللهم كن لهم عونًا وحفظًا وأعدهم إلى أهلهم سالمين.",
+    "اللهم أنزل على قلوبهم الطمأنينة واكتب لهم السلامة.",
+    "اللهم قوّ عزائمهم واحرسهم بعنايتك.",
+    "يا رب اجعلهم في ودائعك التي لا تضيع."
+  ],
+
+  "عبارة فخر": [
+    "أنتم عزّ الديار وفخر الأجيال.",
+    "على ثغور الوطن رجال يستحقون منا كل الفخر.",
+    "بكم يعلو الفخر وتطمئن القلوب.",
+    "سلامٌ على من جعلوا حماية الوطن عهدًا.",
+    "أنتم حكاية عزّ يرويها الوطن بكل فخر."
+  ]
+};
+
+function loadPhrases() {
+  const type = document.getElementById("type").value;
+  const select = document.getElementById("phrase");
+
+  select.innerHTML = '<option value="">اختر عبارتك</option>';
+
+  (phraseGroups[type] || []).forEach(phrase => {
+    const option = document.createElement("option");
+    option.value = phrase;
+    option.textContent = phrase;
+    select.appendChild(option);
+  });
+
+  select.disabled = !type;
+  document.getElementById("giftCard").style.display = "none";
+}
+
+function showCard() {
+  const phrase = document.getElementById("phrase").value;
+  const name = document.getElementById("name").value.trim();
+  const status = document.getElementById("status");
+
+  if (!phrase) {
+    status.textContent = "اختاري العبارة أولًا.";
+    return;
+  }
+
+  if (!name) {
+    status.textContent = "كتابة الاسم مطلوبة لإكمال المشاركة.";
+    return;
+  }
+
+  document.getElementById("cardPhrase").textContent = phrase;
+  document.getElementById("cardName").textContent = name;
+  document.getElementById("giftCard").style.display = "block";
+  status.textContent = "";
+}
+
+function submitCard() {
+  const phrase = document.getElementById("phrase").value;
+  const name = document.getElementById("name").value.trim();
+
+  if (!phrase || !name) {
+    document.getElementById("status").textContent =
+      "يرجى إكمال البيانات أولًا.";
+    return;
+  }
+
+  document.getElementById("status").textContent =
+    "تم تجهيز البطاقة. سيتم تفعيل الإرسال بعد ربط قاعدة بيانات المشاركات.";
+}
+</script>
 </body>
 </html>
