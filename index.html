@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سُيّاج الديار | من قلوبنا إلى حُماتها</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --green:#123b32;
+  --deep:#0b2923;
+  --gold:#c6a66b;
+  --cream:#f5f1e8;
+  --ink:#24352f;
+  --muted:#78847c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'IBM Plex Sans Arabic',sans-serif;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  border-bottom:1px solid #dcd5c7;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{
+  width:42px;height:42px;border:1px solid var(--gold);
+  color:var(--gold);display:grid;place-items:center;
+  font-family:Amiri,serif;font-size:25px;border-radius:50%;
+}
+.brand-name{font-family:Amiri,serif;font-size:23px;color:var(--green)}
+nav{display:flex;gap:25px}
+nav a{color:var(--green);text-decoration:none;font-size:13px}
+.hero{
+  min-height:590px;background:var(--green);color:var(--cream);
+  padding:90px 8% 75px;text-align:center;position:relative;
+  overflow:hidden;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;width:300px;height:300px;
+  border:1px solid #c6a66b35;border-radius:50%;
+}
+.hero:before{top:-180px;right:-100px}
+.hero:after{bottom:-210px;left:-100px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+h1{
+  font-family:Amiri,serif;font-size:clamp(48px,8vw,82px);
+  font-weight:400;margin:20px 0 8px;line-height:1.3;
+}
+.hero p{max-width:560px;line-height:2.2;color:#e0dfd5;font-size:16px}
+.gold-line{width:55px;height:1px;background:var(--gold);margin:22px auto}
+.primary{
+  display:inline-block;background:var(--gold);color:var(--deep);
+  text-decoration:none;padding:13px 30px;margin-top:20px;
+  font-weight:600;border-radius:2px;transition:.2s;
+}
+.primary:hover{background:#ddc18e;transform:translateY(-2px)}
+section{padding:75px 8%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title small{color:#a1844f;letter-spacing:2px}
+.section-title h2{
+  font-family:Amiri,serif;font-size:37px;
+  color:var(--green);font-weight:400;margin:8px 0;
+}
+.section-title p{color:var(--muted);font-size:14px}
+.intro{
+  max-width:720px;margin:auto;text-align:center;
+  line-height:2.3;color:#58665e;font-size:16px;
+}
+.values{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:45px;
+}
+.value{
+  background:#fffdf8;border:1px solid #e5dece;
+  padding:30px 20px;text-align:center;
+}
+.value span{color:var(--gold);font-family:Amiri,serif;font-size:30px}
+.value h3{color:var(--green);font-size:17px}
+.value p{font-size:13px;color:var(--muted);line-height:1.9}
+.participate{background:#ebe6da}
+.actions{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;max-width:850px;margin:auto;
+}
+.action{
+  background:var(--cream);padding:28px 15px;text-align:center;
+  border:1px solid #dcd2bd;
+}
+.action b{display:block;color:var(--green);margin:10px}
+.action span{font-size:28px;color:var(--gold)}
+.action p{font-size:13px;color:var(--muted)}
+.note{
+  text-align:center;color:var(--muted);font-size:12px;
+  margin-top:25px;
+}
+.closing{
+  background:var(--deep);color:var(--cream);
+  text-align:center;padding:65px 8%;
+}
+.closing h2{font-family:Amiri,serif;font-size:35px;font-weight:400}
+.closing p{color:#d2d6ce;line-height:2}
+footer{
+  background:var(--deep);border-top:1px solid #ffffff20;
+  text-align:center;padding:20px;color:#b8bdb5;font-size:11px;
+}
+@media(max-width:650px){
+  header{padding:16px 5%}
+  nav{gap:12px}
+  nav a{font-size:11px}
+  .values,.actions{grid-template-columns:1fr}
+  .hero{min-height:520px;padding:65px 7%}
+  section{padding:60px 7%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark">س</div>
+    <div class="brand-name">سُيّاج الديار</div>
+  </div>
+  <nav>
+    <a href="#about">عن المبادرة</a>
+    <a href="#participate">شاركنا</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">مبادرة وطنية</div>
+    <h1>سُيّاج الديار</h1>
+    <div class="gold-line"></div>
+    <p>
+      إلى الذين يقفون بثباتٍ على حدود الوطن...
+      هنا مساحةٌ تحمل لهم من قلوبنا دعاءً
+      ومن أهل الديار وفاءً لا ينقطع.
+    </p>
+    <a class="primary" href="#participate">أرسل رسالتك</a>
+  </div>
+
+  <section id="about">
+    <div class="section-title">
+      <small>حكاية المبادرة</small>
+      <h2>من قلوبنا إلى حُماتها</h2>
+      <p>رسالة وفاء لمن يحمون أرضنا</p>
+    </div>
+    <p class="intro">
+      سُيّاج الديار مبادرة وطنية تهدف إلى التعبير عن
+      الامتنان والتقدير لجنود الوطن المرابطين على حدوده.
+      نجمع فيها كلمات الدعاء ورسائل الاعتزاز والمشاعر
+      الصادقة من أبناء الوطن في مساحة واحدة.
+    </p>
+    <div class="values">
+      <div class="value">
+        <span>01</span>
+        <h3>وفاء</h3>
+        <p>نعبّر عن امتناننا لمن يبذلون جهودهم في حماية الوطن.</p>
+      </div>
+      <div class="value">
+        <span>02</span>
+        <h3>انتماء</h3>
+        <p>نجمع أصوات أبناء الوطن في رسالة محبة واعتزاز.</p>
+      </div>
+      <div class="value">
+        <span>03</span>
+        <h3>دعاء</h3>
+        <p>نرسل الأمنيات الطيبة والدعوات الصادقة لحُماته.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="participate" id="participate">
+    <div class="section-title">
+      <small>كن جزءًا من الأثر</small>
+      <h2>رسالتك تصل بالمحبة</h2>
+      <p>لكل كلمة صادقة مكان في هذه المبادرة</p>
+    </div>
+    <div class="actions">
+      <div class="action">
+        <span>✦</span>
+        <b>رسالة وفاء</b>
+        <p>كلمات تقدير واعتزاز</p>
+      </div>
+      <div class="action">
+        <span>♡</span>
+        <b>دعوة صادقة</b>
+        <p>دعوات تحمل الخير والسلام</p>
+      </div>
+      <div class="action">
+        <span>✎</span>
+        <b>رسم وإبداع</b>
+        <p>عبّر عن مشاعرك بطريقتك</p>
+      </div>
+    </div>
+    <p class="note">سيُتاح إرسال المشاركات بعد تجهيز نموذج المشاركة واعتماد آلية مراجعتها.</p>
+  </section>
+
+  <div class="closing">
+    <h2>حفظ الله حُمَاة الديار</h2>
+    <div class="gold-line"></div>
+    <p>من أرضٍ تنبض بالوفاء<br>إلى رجالٍ يستحقون الدعاء.</p>
+  </div>
+</main>
+
+<footer>
+  سُيّاج الديار · مبادرة وطنية
+</footer>
+
+</body>
+</html>
