@@ -346,10 +346,10 @@ function showCard() {
 }
      
 async function submitCard() {
-  const phrase = document.getElementById("phrase").value;
-  const name = document.getElementById("name").value.trim();
+  const Phrase = document.getElementById("Phrase").value;
+  const Name = document.getElementById("Name").value.trim();
 
-  if (!phrase || !name) {
+  if (!Phrase || !Name) {
     document.getElementById("status").textContent =
       "يرجى إكمال البيانات أولًا.";
     return;
